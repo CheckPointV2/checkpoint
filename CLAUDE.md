@@ -93,4 +93,4 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   715 rooms identical to the Old view) and updated on the owner's go (d617b00).
   Rebuild it any time with `tools/roomguide/port_to_team_site.py` (see its docstring).
   Dec 12 2026: owner asked to remove the 3D (Matterport) tour button from the team tool as well;
-  the build script no longer adds it. Push to the team site only on the owner's go.
+  the build script no longer adds it. Removed from the team site on the owner's go (abc3cd0).
