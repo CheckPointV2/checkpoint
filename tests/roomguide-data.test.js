@@ -62,6 +62,14 @@ test('bed type only on DBA / KGA / KGAOV, from the old code (TWA/TWAOV = Twin, K
   }
   // Zumroud twins untouched
   assert.equal(byNum['1019'].bed, 'Twin');
+  // no other Amwaj/Marmar room is twin-only by code (incl. the TWA->KGE Premium rooms)
+  const still = new Set(['2060', '2062', '2068', '2109', '2403', '2427', '2439', '2554', '2562', '2650', '2652', '2654', '2750', '2752', '2754', '2756', '3258', '3264', '3352']);
+  for (const b of ['amwaj', 'marmar']) {
+    for (const r of Object.values(D.buildings[b].rooms)) {
+      if (still.has(String(r.room))) continue;
+      assert.ok(!(r.codes.includes('TWB') && !r.codes.includes('KGB')), `${r.room} still twin-only`);
+    }
+  }
 });
 
 test('New view interconnecting: 18 configured pairs (D3A 4, D3B 9, D3C 5), listed both ways', () => {

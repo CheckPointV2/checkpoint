@@ -46,6 +46,8 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
     (bed = King, TWB code changed to KGB; 55 rooms), except the owner's list that stays twin:
     2060 2062 2068 2109 2403 2427 2439 2554 2562 2650 2652 2654 2750 2752 2754 2756 3258 3264 3352
     (3258 set back to Twin). Zumroud twins unchanged. In the build script as STILL_TWIN.
+    Also TWB -> KGB on 8 rooms outside the DBA/KGA/KGAOV bed rule: 2051 2057 2108 2235 2463 2549
+    3250 (old TWA/TWAOV, now KGE/KGEOV) and 2352 (KGA). Rooms with both TWB and KGB (suites etc.) kept as is.
     New totals: King 237, Twin 63 (DBA 47/19, KGA 150/25, KGAOV 40/19). Shown as a KING/TWIN badge
     (tile top-right), "· Twin beds" after the name, a Bed type card, search results, Bed filter.
   - Room details also show an Old → New card for rooms whose code changed.
