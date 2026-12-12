@@ -41,7 +41,12 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   - **Bed type** shown only for DBA / KGA / KGAOV, taken from the room's OLD code in the tab:
     TWA/TWAOV = Twin, KGA/KGAOV = King. Owner-confirmed overrides (BED_OVERRIDE in the build
     script): 3249, 3252, 3260, 3350 = King; 3263, 3349 = Twin. Totals: King 183, Twin 117
-    (DBA 36/30, KGA 116/59, KGAOV 31/28). Shown as a KING/TWIN badge
+    (DBA 36/30, KGA 116/59, KGAOV 31/28).
+  - **Dec 2026 twin to King conversion**: every twin room in Amwaj and Marmar is now King
+    (bed = King, TWB code changed to KGB; 55 rooms), except the owner's list that stays twin:
+    2060 2062 2068 2109 2403 2427 2439 2554 2562 2650 2652 2654 2750 2752 2754 2756 3258 3264 3352
+    (3258 set back to Twin). Zumroud twins unchanged. In the build script as STILL_TWIN.
+    New totals: King 237, Twin 63 (DBA 47/19, KGA 150/25, KGAOV 40/19). Shown as a KING/TWIN badge
     (tile top-right), "· Twin beds" after the name, a Bed type card, search results, Bed filter.
   - Room details also show an Old → New card for rooms whose code changed.
   - **Interconnecting** from the "Interconnecting Rooms" tab: 18 configured pairs, codes renamed

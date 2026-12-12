@@ -45,15 +45,23 @@ test('bed type only on DBA / KGA / KGAOV, from the old code (TWA/TWAOV = Twin, K
   assert.ok(withBed.every((r) => ['DBA', 'KGA', 'KGAOV'].includes(r.type)));
   assert.ok(rooms.filter((r) => ['DBA', 'KGA', 'KGAOV'].includes(r.type)).every((r) => r.bed === 'King' || r.bed === 'Twin'));
   assert.deepEqual(count(withBed, (r) => `${r.type} ${r.bed}`), {
-    'DBA King': 36, 'DBA Twin': 30, 'KGA King': 116, 'KGA Twin': 59, 'KGAOV King': 31, 'KGAOV Twin': 28,
+    'DBA King': 47, 'DBA Twin': 19, 'KGA King': 150, 'KGA Twin': 25, 'KGAOV King': 40, 'KGAOV Twin': 19,
   });
   // spot checks
-  assert.equal(byNum['2003'].bed, 'Twin');   // TWA -> DBA
+  assert.equal(byNum['2003'].bed, 'King');   // TWA -> DBA, converted to King Dec 2026
+  assert.equal(byNum['2060'].bed, 'Twin');   // Amwaj exception, stays twin
   assert.equal(byNum['2050'].bed, 'King');   // KGA -> DBA
   assert.equal(byNum['1019'].bed, 'Twin');   // TWA -> KGA
   // confirmed by the owner (RN tab and old data disagreed)
   for (const n of ['3249', '3252', '3260', '3350']) assert.equal(byNum[n].bed, 'King', n);
-  for (const n of ['3263', '3349']) assert.equal(byNum[n].bed, 'Twin', n);
+  // Dec 2026: Amwaj and Marmar twin rooms converted to King, except these (owner's list)
+  for (const n of ['3263', '3349']) assert.equal(byNum[n].bed, 'King', n);
+  for (const n of ['2060', '2062', '2068', '2109', '2403', '2427', '2439', '2554', '2562', '2650', '2652', '2654', '2750', '2752', '2754', '2756', '3258', '3264', '3352']) {
+    assert.equal(byNum[n].bed, 'Twin', n);
+    assert.ok(byNum[n].codes.includes('TWB'), n);
+  }
+  // Zumroud twins untouched
+  assert.equal(byNum['1019'].bed, 'Twin');
 });
 
 test('New view interconnecting: 18 configured pairs (D3A 4, D3B 9, D3C 5), listed both ways', () => {
