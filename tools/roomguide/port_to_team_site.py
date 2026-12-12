@@ -6,8 +6,8 @@ usage (from anywhere):
     python3 tools/roomguide/port_to_team_site.py <path to this checkpoint repo> team-site
 
 It copies data.js, style.css and shared/tokens.css, and builds app.js / index.html:
-photo paths at the site root, Matterport 3D tour button added back (the owner wants it
-in the team tool), and the team site's own login gate kept exactly as it is.
+photo paths at the site root and the team site's own login gate kept exactly as it is.
+No 3D (Matterport) tour button: the owner had it removed from the team tool too (Dec 2026).
 Only push the result to the team site after the owner's explicit go.
 """
 import sys, shutil, re
@@ -31,28 +31,6 @@ def rep(s, a, b, n=1):
 # photos live at the site root here, not under roomguide/
 app = rep(app, "return `roomguide/images/${building}/${roomNum}.jpg`;", "return `images/${building}/${roomNum}.jpg`;")
 app = rep(app, "return `roomguide/thumbs/${building}/${roomNum}.jpg`;", "return `thumbs/${building}/${roomNum}.jpg`;")
-
-# 3D tours (Matterport), keyed by room type; shown under the photo
-app = rep(app, "const isTouch = window.matchMedia", '''// Matterport 3D tours, keyed by room type code.
-const MP = (id) => `https://my.matterport.com/show/?m=${id}`;
-const TOUR_URL = {
-  KGA: MP("Qgu7kVwVoXV"), KGAOV: MP("Qgu7kVwVoXV"),
-  KGE: MP("gWD8XSyYAdX"), KGEOV: MP("gWD8XSyYAdX"),
-  SKB: MP("gRomPZk2eGW"), SKC: MP("gRomPZk2eGW"),
-  SKA: MP("2CA89aughXW"), SKD: MP("zrX453XZxx3"),
-  SKP: MP("6m3GtUFHW4E"), SXA: MP("Q2tQqkVcuqn"),
-};
-
-const isTouch = window.matchMedia''')
-app = rep(app, '''  const tagsWrap = $("#dTags");''', '''  const tourWrap = $("#dTour");
-  const tour = TOUR_URL[room.type];
-  if (tourWrap) {
-    tourWrap.innerHTML = tour
-      ? `<a class="tour-btn" href="${tour}" target="_blank" rel="noopener">🧭 View 3D tour — ${TYPE_DESC[room.type] || room.type}</a>`
-      : "";
-  }
-
-  const tagsWrap = $("#dTags");''')
 
 # standalone start-up: the team site's own login gate (kept exactly as today), then the guide
 auth_block = team_app[team_app.index("/* ================= Auth gate ================="):team_app.index("/* ================= First-visit tour =================")]
@@ -91,8 +69,6 @@ html = rep(html, '''<link rel="stylesheet" href="style.css">''', '''<link rel="p
   /* standalone: the guide's styles are scoped to #view-roomguide, as inside CheckPoint */
   #view-roomguide .auth-gate.hidden { display: none; }
   #view-roomguide .app { padding-top: 0; }
-  .tour-btn { display: block; margin: 12px 0 4px; padding: 10px 14px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 600; text-decoration: none; color: #fff; background: var(--ink, #222); }
-  .tour-btn:hover { opacity: .85; }
 </style>
 <script>
   // theme before first paint (same key as CheckPoint)
@@ -100,10 +76,5 @@ html = rep(html, '''<link rel="stylesheet" href="style.css">''', '''<link rel="p
 </script>''')
 html = rep(html, "<body>\n", '<body>\n<div id="view-roomguide">\n')
 html = rep(html, "<script src=\"data.js\"></script>", "</div>\n<script src=\"data.js\"></script>")
-html = rep(html, '''        <div class="photo-frame" id="dPhoto"></div>
-''', '''        <div class="photo-frame" id="dPhoto"></div>
-
-        <div id="dTour"></div>
-''')
 open(f"{team}/index.html", "w").write(html)
 print("built")
