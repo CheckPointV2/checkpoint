@@ -1,0 +1,61 @@
+/* CheckPoint — PDF Converter, scoped to #view-convert */
+#view-convert .cv-wrap { max-width: 900px; margin: 0 auto; padding: 28px 24px 80px; }
+#view-convert .cv-head h1 { margin: 0 0 4px; font-size: 28px; }
+#view-convert .cv-sub { margin: 0 0 20px; font-size: 13px; color: var(--ink-soft); }
+
+#view-convert .cv-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius, 14px); padding: 18px; }
+
+#view-convert .cv-format { display: inline-flex; padding: 3px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper); margin-bottom: 14px; }
+#view-convert .cv-format button { border: none; background: transparent; color: var(--ink-soft); font: inherit; font-size: 13px; font-weight: 700; padding: 7px 18px; border-radius: 999px; cursor: pointer; }
+#view-convert .cv-format button.active { background: var(--bronze); color: #fff; }
+html[data-theme="dark"] #view-convert .cv-format button.active { color: #201810; }
+
+#view-convert .cv-drop { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 34px 16px; border: 2px dashed var(--line); border-radius: 14px; cursor: pointer; text-align: center; transition: border-color .15s ease, background-color .15s ease; }
+#view-convert .cv-drop:hover, #view-convert .cv-drop.over { border-color: var(--bronze); background: var(--bronze-soft); }
+#view-convert .cv-drop svg { width: 34px; height: 34px; color: var(--bronze); }
+#view-convert .cv-drop-main { font-size: 14.5px; font-weight: 600; color: var(--ink); }
+#view-convert .cv-drop-main u { color: var(--bronze-deep); }
+#view-convert .cv-drop-sub { font-size: 12px; color: var(--ink-soft); }
+
+#view-convert .cv-opts { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
+#view-convert .cv-opt { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ink); cursor: pointer; }
+#view-convert .cv-opt[hidden] { display: none; }
+#view-convert .cv-opt input { width: 16px; height: 16px; accent-color: var(--bronze); }
+#view-convert .cv-note { font-size: 12px; color: var(--danger, #B3261E); margin-top: 8px; }
+#view-convert .cv-note:empty { display: none; }
+
+#view-convert .cv-list { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+#view-convert .cv-file { display: flex; align-items: center; gap: 12px; justify-content: space-between; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+#view-convert .cv-file.is-active { border-color: var(--bronze); }
+#view-convert .cv-file-main { min-width: 0; }
+#view-convert .cv-file-name { font-weight: 700; font-size: 14px; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#view-convert .cv-file-meta { font-size: 12px; color: var(--ink-soft); margin-top: 2px; }
+#view-convert .cv-err { color: var(--danger, #B3261E); }
+#view-convert .cv-file-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#view-convert .cv-rm { padding: 6px 10px; }
+#view-convert .cv-spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--bronze); animation: cv-spin .8s linear infinite; }
+@keyframes cv-spin { to { transform: rotate(360deg); } }
+#view-convert .cv-all { margin-top: 12px; }
+#view-convert .cv-all[hidden] { display: none; }
+
+#view-convert .cv-preview { margin-top: 18px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+#view-convert .cv-preview[hidden] { display: none; }
+#view-convert .cv-prev-head { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; }
+#view-convert .cv-prev-head b { color: var(--ink); }
+#view-convert .cv-ocr { font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 6px; background: var(--bronze-soft); color: var(--bronze-deep); }
+#view-convert .cv-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+#view-convert .cv-tab { border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: inherit; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+#view-convert .cv-tab.active { background: var(--bronze); border-color: var(--bronze); color: #fff; }
+#view-convert .cv-table-wrap { overflow: auto; max-height: 460px; border: 1px solid var(--line); border-radius: 8px; }
+#view-convert .cv-table { border-collapse: collapse; font-size: 12px; width: max-content; min-width: 100%; }
+#view-convert .cv-table td { border: 1px solid var(--line); padding: 4px 8px; white-space: nowrap; color: var(--ink); }
+#view-convert .cv-table tr:nth-child(even) td { background: var(--panel-2); }
+#view-convert .cv-empty, #view-convert .cv-more { font-size: 12px; color: var(--ink-soft); margin-top: 8px; }
+
+#view-convert .cv-foot { margin-top: 22px; font-size: 12px; color: var(--ink-soft); }
+
+@media (max-width: 640px) {
+  #view-convert .cv-wrap { padding: 18px 16px 90px; }
+  #view-convert .cv-file { flex-direction: column; align-items: stretch; }
+  #view-convert .cv-file-actions { justify-content: flex-end; flex-wrap: wrap; }
+}

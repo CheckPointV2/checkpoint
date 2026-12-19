@@ -12,6 +12,7 @@
     { label: "Templates", hash: "#/comms" },
     { label: "Reminders", hash: "#/reminders" },
     { label: "Notes", hash: "#/notes" },
+    { label: "PDF Converter", hash: "#/convert" },
     { label: "Settings", hash: "#/settings" }
   ];
 

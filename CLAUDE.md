@@ -67,6 +67,19 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
 - Late checkout: New view lists **DBA with "Price TBA"** and hides the deleted TWA/TWAOV; Old view
   unchanged. Upsell grid unchanged (no DBA prices yet).
 
+## PDF Converter (added Dec 19 2026, route `#/convert`)
+- `convert/layout.js` (pure logic: lines -> phrases -> columns -> rows, number handling, a small
+  .docx builder with its own zip writer) + `convert/app.js` (UI) + `convert/style.css`.
+  Tested by `tests/convert-layout.test.js`.
+- Runs fully in the browser; files are never uploaded. Libraries from the CDNs the hub already
+  uses: pdf.js 3.11.174 (isEvalSupported:false), SheetJS 0.20.3 (cdn.sheetjs.com), tesseract.js 5.1.1
+  + English data for OCR of scanned pages (pages with under 15 characters of text).
+- Excel: one sheet per page (or "All pages on one sheet"); numbers become real numbers, codes with
+  leading zeros, dates and times stay text. Word: lines with 2+ columns become tables, page breaks kept.
+- Password-protected PDFs get a clear message. Prefs in localStorage `cp_convert_prefs_v1`.
+- Cloud test sessions may not reach cdn.jsdelivr.net / cdn.sheetjs.com: test with the same packages
+  from npm served locally (Playwright `route`).
+
 ## Updating the room data next time
 1. Put the new workbook somewhere local, then from the repo root:
    `python3 tools/roomguide/build_room_data.py "path/to/matrix.xlsx"` (needs `openpyxl`).
