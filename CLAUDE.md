@@ -10,7 +10,8 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   Since Nov 20 2026 the owner allows reading/reviewing it and preparing changes locally,
   but **nothing is pushed there without the owner's explicit "go"** for that push.
   It was updated on Nov 20 2026 (commit d617b00) with the same Room Guide as CheckPoint plus the
-  3D tour button; build it with tools/roomguide/port_to_team_site.py, push to its main branch
+  3D tour button (owner asked on Dec 12 2026 to remove that button too; the build script no
+  longer adds it); build it with tools/roomguide/port_to_team_site.py, push to its main branch
   (GitHub Pages "pages build and deployment", ~1 min). The Claude GitHub App is installed there.
 - Show a plan / screenshots before building anything big; the owner prefers **simple** UI
   (they asked to remove extra visuals more than once).
@@ -41,7 +42,14 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   - **Bed type** shown only for DBA / KGA / KGAOV, taken from the room's OLD code in the tab:
     TWA/TWAOV = Twin, KGA/KGAOV = King. Owner-confirmed overrides (BED_OVERRIDE in the build
     script): 3249, 3252, 3260, 3350 = King; 3263, 3349 = Twin. Totals: King 183, Twin 117
-    (DBA 36/30, KGA 116/59, KGAOV 31/28). Shown as a KING/TWIN badge
+    (DBA 36/30, KGA 116/59, KGAOV 31/28).
+  - **Dec 2026 twin to King conversion**: every twin room in Amwaj and Marmar is now King
+    (bed = King, TWB code changed to KGB; 55 rooms), except the owner's list that stays twin:
+    2060 2062 2068 2109 2403 2427 2439 2554 2562 2650 2652 2654 2750 2752 2754 2756 3258 3264 3352
+    (3258 set back to Twin). Zumroud twins unchanged. In the build script as STILL_TWIN.
+    Also TWB -> KGB on 8 rooms outside the DBA/KGA/KGAOV bed rule: 2051 2057 2108 2235 2463 2549
+    3250 (old TWA/TWAOV, now KGE/KGEOV) and 2352 (KGA). Rooms with both TWB and KGB (suites etc.) kept as is.
+    New totals: King 237, Twin 63 (DBA 47/19, KGA 150/25, KGAOV 40/19). Shown as a KING/TWIN badge
     (tile top-right), "· Twin beds" after the name, a Bed type card, search results, Bed filter.
   - Room details also show an Old → New card for rooms whose code changed.
   - **Interconnecting** from the "Interconnecting Rooms" tab: 18 configured pairs, codes renamed
@@ -58,6 +66,19 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
     Search results also show the connection: "Inter 2158 · D3B" or "PHY 2003" (New view only).
 - Late checkout: New view lists **DBA with "Price TBA"** and hides the deleted TWA/TWAOV; Old view
   unchanged. Upsell grid unchanged (no DBA prices yet).
+
+## PDF Converter (added Dec 19 2026, route `#/convert`)
+- `convert/layout.js` (pure logic: lines -> phrases -> columns -> rows, number handling, a small
+  .docx builder with its own zip writer) + `convert/app.js` (UI) + `convert/style.css`.
+  Tested by `tests/convert-layout.test.js`.
+- Runs fully in the browser; files are never uploaded. Libraries from the CDNs the hub already
+  uses: pdf.js 3.11.174 (isEvalSupported:false), SheetJS 0.20.3 (cdn.sheetjs.com), tesseract.js 5.1.1
+  + English data for OCR of scanned pages (pages with under 15 characters of text).
+- Excel: one sheet per page (or "All pages on one sheet"); numbers become real numbers, codes with
+  leading zeros, dates and times stay text. Word: lines with 2+ columns become tables, page breaks kept.
+- Password-protected PDFs get a clear message. Prefs in localStorage `cp_convert_prefs_v1`.
+- Cloud test sessions may not reach cdn.jsdelivr.net / cdn.sheetjs.com: test with the same packages
+  from npm served locally (Playwright `route`).
 
 ## Updating the room data next time
 1. Put the new workbook somewhere local, then from the repo root:
@@ -84,4 +105,5 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   new tour; team tool reviewed (same app.js/data.js as CheckPoint's first Room Guide copy, all
   715 rooms identical to the Old view) and updated on the owner's go (d617b00).
   Rebuild it any time with `tools/roomguide/port_to_team_site.py` (see its docstring).
-  The owner wants 3D (Matterport) tours IN the team tool (they were removed from CheckPoint).
+  Dec 12 2026: owner asked to remove the 3D (Matterport) tour button from the team tool as well;
+  the build script no longer adds it. Removed from the team site on the owner's go (abc3cd0).

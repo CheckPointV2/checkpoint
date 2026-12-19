@@ -43,6 +43,12 @@ DELETED_CODES = {"TWA", "TWAOV"}
 # Rooms where the RN Changed tab's FROM code disagreed with the guide's old data;
 # bed type confirmed by the owner on 20 Nov 2026 (takes priority over the rule above).
 BED_OVERRIDE = {"3249": "King", "3252": "King", "3260": "King", "3350": "King", "3263": "Twin", "3349": "Twin"}
+# Dec 2026: every twin room in Amwaj and Marmar was physically converted to King, except
+# the owner's list below, which stays twin (3258 included). Zumroud twins are unchanged.
+# Their TWB feature code was changed to KGB in data.js at the same time.
+STILL_TWIN = {"2060", "2062", "2068", "2109", "2403", "2427", "2439", "2554", "2562", "2650",
+              "2652", "2654", "2750", "2752", "2754", "2756", "3258", "3264", "3352"}
+CONVERTED_BUILDINGS = {"amwaj", "marmar"}
 IC_CODE = {"D2A": "D3A", "D2C": "D3B", "D2D": "D3C"}
 NEW_NAME = {
     "DBA": "Superior Room", "KGA": "Deluxe Room Garden View", "KGAOV": "Deluxe Room Sea/Pool View",
@@ -94,7 +100,7 @@ def main(xlsx):
     data = json.loads(text[text.index("{"):text.rindex("}") + 1])
     old_desc = data.get("typeDescOld") or data["typeDesc"]
 
-    for building in data["buildings"].values():
+    for bkey, building in data["buildings"].items():
         for room in building["rooms"].values():
             # Old view = today's guide. On a first run that's type/description;
             # on later runs it's already stored in prevType/prevDescription.
@@ -120,6 +126,8 @@ def main(xlsx):
                     # for every room where the tab's FROM code disagreed.
                     assert old_type in BED_FROM_OLD_CODE, f"{key}: no bed rule for old code {old_type}"
                     room["bed"] = BED_OVERRIDE.get(key, BED_FROM_OLD_CODE[old_type])
+                    if bkey in CONVERTED_BUILDINGS:
+                        room["bed"] = "Twin" if key in STILL_TWIN else "King"
             partner, code = ic.get(key, (None, None))
             room["connectingNew"], room["icCodeNew"] = partner, code
             old_partner = room.get("connecting")

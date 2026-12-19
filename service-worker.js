@@ -2,7 +2,7 @@
 // network-first: always try the live version first, fall back to cache only
 // when offline. Only large static assets (room photos, fonts) are cache-first,
 // since those don't change and are worth saving data on.
-const CACHE = "checkpoint-v8";
+const CACHE = "checkpoint-v9";
 const APP_SHELL = [
   "./", "index.html", "manifest.webmanifest",
   "shared/tokens.css", "shared/prefs.js", "shared/app.js", "shared/motion.js", "shared/scratchpad.js",
@@ -16,7 +16,8 @@ const APP_SHELL = [
   "departures/js/tools.js", "departures/js/daylist.js", "departures/js/app.js",
   "comms/app.js", "comms/style.css",
   "reminders/app.js", "reminders/style.css",
-  "notes/app.js", "notes/style.css"
+  "notes/app.js", "notes/style.css",
+  "convert/layout.js", "convert/app.js", "convert/style.css"
 ];
 const CODE_EXTENSIONS = [".html", ".css", ".js", ".json", ".webmanifest"];
 

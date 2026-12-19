@@ -104,7 +104,8 @@
   // separate #view-reports one.
   const TOOL_TITLES = {
     home: "CheckPoint", departures: "Departures", roomguide: "Room Guide", reports: "Reports",
-    comms: "Templates", reminders: "Reminders", notes: "Notes", settings: "Settings"
+    comms: "Templates", reminders: "Reminders", notes: "Notes", settings: "Settings",
+    convert: "PDF Converter"
   };
   const TOOL_MOUNT = {
     home: { mount: "home" },
@@ -114,7 +115,8 @@
     comms: { mount: "comms" },
     reminders: { mount: "reminders" },
     notes: { mount: "notes" },
-    settings: { mount: "settings" }
+    settings: { mount: "settings" },
+    convert: { mount: "convert" }
   };
   window.CPActiveTool = "home";
   let pendingSub = null;
@@ -196,6 +198,7 @@
       else if (tool === "reminders") await mountReminders(container);
       else if (tool === "notes") await mountNotes(container);
       else if (tool === "settings") await mountSettings(container);
+      else if (tool === "convert") await mountConvert(container);
     } catch (err) {
       container.innerHTML = '<div class="cp-loading">Could not load this tool. ' + (err && err.message ? err.message : "") + '</div>';
       console.error(err);
@@ -265,6 +268,12 @@
     loadCSSOnce("notes/style.css");
     await loadScriptsSequential(["notes/app.js"]);
     window.CPMountNotes(container);
+  }
+
+  async function mountConvert(container) {
+    loadCSSOnce("convert/style.css");
+    await loadScriptsSequential(["convert/layout.js", "convert/app.js"]);
+    window.CPMountConvert(container);
   }
 
   async function mountSettings(container) {
