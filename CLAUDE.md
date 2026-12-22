@@ -67,6 +67,15 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
 - Late checkout: New view lists **DBA with "Price TBA"** and hides the deleted TWA/TWAOV; Old view
   unchanged. Upsell grid unchanged (no DBA prices yet).
 
+## Room Guide Float window (added Dec 22 2026)
+- "Float" button in the Room Guide header (New view only, hidden in Old and on touch devices). Opens a
+  small always-on-top room search window over Opera. `roomguide/float.js` + `roomguide/float.css`,
+  tested by `tests/roomguide-float.test.js`.
+- Uses Document Picture-in-Picture (Chrome / Edge on a computer). Other browsers get a short message.
+  The CheckPoint tab must stay open; closing or reloading it closes the window.
+- float.js adds its own button and is loaded from `shared/app.js`, so the team site build
+  (port_to_team_site.py) does not include it. Owner asked for it in CheckPoint only.
+
 ## PDF Converter (added Dec 19 2026, route `#/convert`)
 - `convert/layout.js` (pure logic: lines -> phrases -> columns -> rows, number handling, a small
   .docx builder with its own zip writer) + `convert/app.js` (UI) + `convert/style.css`.

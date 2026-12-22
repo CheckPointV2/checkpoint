@@ -1,0 +1,46 @@
+/* Room Guide float window. Loaded only inside that window (see roomguide/float.js),
+   after shared/tokens.css and roomguide/style.css, which supply the colours. */
+body.fl { height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel); color: var(--ink); font-size: 13px; line-height: 1.45; }
+
+.fl-search { position: relative; flex-shrink: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--paper); }
+.fl-search input { width: 100%; padding: 9px 36px 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 16px; font-weight: 600; }
+.fl-search input::placeholder { font-size: 13px; font-weight: 400; color: var(--ink-faint); }
+.fl-search input:focus { outline: 2px solid var(--bronze); outline-offset: -1px; }
+.fl-search button { display: none; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: none; background: none; color: var(--ink-soft); }
+.fl-search button.show { display: block; }
+
+.fl-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; }
+.fl-hint { margin: 6px 0; color: var(--ink-soft); }
+.fl-label { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.fl-label:first-child { margin-top: 0; }
+
+.fl-row { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 8px; border: none; border-top: 1px solid var(--line); background: none; text-align: left; }
+.fl-row > b { font-size: 15px; }
+.fl-row span { color: var(--ink-soft); }
+.fl-row .sd-ic { color: var(--bronze-deep); }
+.fl-row:hover, .fl-row.hl { background: var(--bronze-soft); }
+
+.fl-back { display: block; margin: 0 0 8px; padding: 0; border: none; background: none; color: var(--bronze-deep); font-weight: 600; }
+.fl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.fl-head h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; }
+.fl-type { display: inline-flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 800; }
+.fl-type i { width: 12px; height: 12px; border-radius: 3px; }
+.fl-name { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.fl-where { color: var(--ink-soft); }
+
+.fl-bed { margin-top: 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel-2); font-size: 16px; font-weight: 800; }
+.fl-bed-twin { border-color: #B45309; background: #FEF3E2; color: #92400E; }
+html[data-theme="dark"] .fl-bed-twin { border-color: #F59E0B; background: #3A2410; color: #FCD34D; }
+
+.fl-link { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.fl-link.fl-ic { border: 2px solid var(--gold-accent); }
+.fl-link button { padding: 0; border: none; background: none; color: var(--bronze-deep); font-weight: 700; text-decoration: underline; }
+.fl-link small { display: block; font-size: 12px; color: var(--ink-soft); }
+.fl-none { margin-top: 10px; color: var(--ink-soft); }
+
+.fl-photo { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 12px; border-radius: 10px; object-fit: cover; background: var(--panel-2); }
+.fl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
+.fl-tags li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font-size: 12px; }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 600; }
+.fl-chip:hover { border-color: var(--bronze); }

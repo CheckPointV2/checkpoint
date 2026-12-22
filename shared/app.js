@@ -230,8 +230,9 @@
     if (mainApp) mainApp.removeAttribute("style");
     container.innerHTML = doc.body.innerHTML;
     await ensureRoomDataLoaded();
-    await loadScriptsSequential(["roomguide/app.js"]);
+    await loadScriptsSequential(["roomguide/app.js", "roomguide/float.js"]);
     window.CPMountRoomGuide();
+    window.CPMountRoomFloat();
   }
 
   async function mountDepartures(container) {
