@@ -69,17 +69,19 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
 
 ## Room Guide Float window (added Dec 22 2026)
 - "Float" button in the Room Guide header (New view only, hidden in Old and on touch devices). Opens a
-  small always-on-top room search window over Opera. `roomguide/float.js` + `roomguide/float.css`,
+  small always-on-top room window over Opera. `roomguide/float.js` + `roomguide/float.css`,
   tested by `tests/roomguide-float.test.js`.
 - Uses Document Picture-in-Picture (Chrome / Edge on a computer). Other browsers get a short message.
   The CheckPoint tab must stay open; closing or reloading it closes the window.
-- Owner's main complaint was the space it takes, so it shrinks to a small bar (– button, or Esc on an empty
-  search) that still answers: number, type, bed, connection. Browser limits (checked in Chrome 159): smallest
-  is 240x62 plus its title bar, no round bubble, resizing only on a click or key press (no auto-shrink when
-  Opera is clicked), and the page cannot move the window.
-- Full window: bed and connection tiles, photo, feature codes sorted into fixed lines (View / Outside / Extra
-  bed / Also). Bed for types outside DBA/KGA/KGAOV is read from the KGB/TWB codes there. The search also takes
-  views, balcony, terrace, etc. Owner said no to: swap-room finder, copy button.
+- Owner's choice (Dec 22 2026): it shows ONLY the room number, the bed type and the view photo, on plain
+  white (or near-black in dark mode). Earlier versions with codes, features, interconnecting, word search,
+  recents and lists were rejected as too much. Don't add things back without asking.
+- Main complaint before that was the space it takes: 320x236, and the arrow (or Esc) hides the photo and leaves
+  a 240x62 bar. Bed for types outside DBA/KGA/KGAOV is read from the KGB/TWB codes.
+- Hover zooms the photo inside the window; a click opens the whole photo in a separate window that closes by
+  itself. Browser limits (Chrome 159): the float window can only resize on a click or key press, never on hover
+  or when Opera is clicked, cannot be moved by the page, and cannot be a round bubble.
+- Photos: the white strip at the bottom (room number and time) is found and cropped in the browser (keepHeight).
 - float.js adds its own button and is loaded from `shared/app.js`, so the team site build
   (port_to_team_site.py) does not include it. Owner asked for it in CheckPoint only.
 
