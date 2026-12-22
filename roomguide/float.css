@@ -25,6 +25,8 @@ html[data-theme] body.fl { display: flex; flex-direction: column; height: 100vh;
 .fl-photo img { position: absolute; left: -2%; top: 0; width: 104%; max-width: none; height: calc(100% / var(--keep, 1)); object-fit: cover; object-position: top; opacity: 0; transition: opacity .12s ease; }
 .fl-photo img.ready { opacity: 1; }
 
+.fl-note { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(21, 25, 30, .88); color: #fff; font-size: 13px; font-weight: 500; line-height: 1.35; text-align: left; }
+
 /* small bar: the same bar without the photo (130px = MINI_HEIGHT in float.js) */
 @media (max-height: 129px) {
   .fl-view { display: none; }
