@@ -1,46 +1,109 @@
 /* Room Guide float window. Loaded only inside that window (see roomguide/float.js),
    after shared/tokens.css and roomguide/style.css, which supply the colours. */
-body.fl { height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel); color: var(--ink); font-size: 13px; line-height: 1.45; }
+body.fl { height: 100vh; margin: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--panel); color: var(--ink); font-size: 13px; line-height: 1.4; font-variant-numeric: tabular-nums; }
+.fl button:disabled { opacity: .35; cursor: default; }
 
-.fl-search { position: relative; flex-shrink: 0; padding: 10px 12px; border-bottom: 1px solid var(--line); background: var(--paper); }
-.fl-search input { width: 100%; padding: 9px 36px 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); font-size: 16px; font-weight: 600; }
-.fl-search input::placeholder { font-size: 13px; font-weight: 400; color: var(--ink-faint); }
-.fl-search input:focus { outline: 2px solid var(--bronze); outline-offset: -1px; }
-.fl-search button { display: none; position: absolute; right: 18px; top: 50%; transform: translateY(-50%); width: 28px; height: 28px; border: none; background: none; color: var(--ink-soft); }
-.fl-search button.show { display: block; }
+/* search */
+.fl-search { position: relative; flex-shrink: 0; display: flex; align-items: center; gap: 6px; padding: 10px 6px 10px 10px; background: var(--slab); }
+.fl-search input { flex: 1; min-width: 0; height: 42px; padding: 0 40px 0 12px; border: none; border-radius: 9px; background: var(--panel); font-size: 18px; font-weight: 700; }
+.fl-search input::placeholder { font-size: 14px; font-weight: 400; color: var(--ink-faint); }
+.fl-search input:focus { outline: 2px solid var(--gold-accent); outline-offset: 0; }
+.fl-search button { flex-shrink: 0; border: none; background: none; }
+#flClear { visibility: hidden; position: absolute; right: 48px; width: 32px; height: 32px; color: var(--ink-soft); }
+#flClear.show { visibility: visible; }
+#flSize { width: 34px; height: 42px; padding: 7px; border-radius: 9px; color: var(--slab-ink); }
+#flSize:hover { background: var(--slab-line); }
+#flSize svg { display: block; width: 20px; height: 20px; }
+#flSum { display: none; }
 
 .fl-body { flex: 1; min-height: 0; overflow-y: auto; padding: 12px; }
-.fl-hint { margin: 6px 0; color: var(--ink-soft); }
-.fl-label { margin: 14px 0 6px; font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.fl-hint { margin: 10px 0; color: var(--ink-soft); line-height: 1.6; }
+.fl-label { margin: 18px 0 8px; font-weight: 700; color: var(--ink-soft); }
 .fl-label:first-child { margin-top: 0; }
+.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.fl-chip { padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); font-weight: 600; }
+.fl-chip:hover { border-color: var(--bronze); }
 
-.fl-row { display: flex; align-items: baseline; gap: 10px; width: 100%; padding: 8px; border: none; border-top: 1px solid var(--line); background: none; text-align: left; }
+/* lists */
+.fl-tabs { display: flex; gap: 2px; margin-bottom: 8px; padding: 3px; border-radius: 9px; background: var(--paper); }
+.fl-tabs button { flex: 1; padding: 6px 2px; border: none; border-radius: 7px; background: none; font-size: 12px; font-weight: 600; color: var(--ink-soft); white-space: nowrap; }
+.fl-tabs button[aria-pressed="true"] { background: var(--panel); color: var(--ink); box-shadow: var(--shadow-sm); }
+.fl-tabs span { font-weight: 400; }
+.fl-row { display: grid; grid-template-columns: 42px 68px 1fr auto; align-items: center; gap: 8px; width: 100%; min-height: 38px; padding: 4px 6px; border: none; border-bottom: 1px solid var(--line); background: none; text-align: left; }
 .fl-row > b { font-size: 15px; }
-.fl-row span { color: var(--ink-soft); }
-.fl-row .sd-ic { color: var(--bronze-deep); }
+.fl-row-type { display: flex; align-items: center; gap: 6px; font-weight: 600; }
+.fl-row-type i, .fl-type i { flex-shrink: 0; width: 10px; height: 10px; border-radius: 3px; }
+.fl-row-info { display: flex; gap: 8px; min-width: 0; white-space: nowrap; }
+.fl-row-info em { font-style: normal; }
+.fl-row-info em.twin { font-weight: 700; color: var(--warn); }
+.fl-row-info span, .fl-row-where { font-size: 12px; color: var(--ink-soft); }
 .fl-row:hover, .fl-row.hl { background: var(--bronze-soft); }
 
-.fl-back { display: block; margin: 0 0 8px; padding: 0; border: none; background: none; color: var(--bronze-deep); font-weight: 600; }
+/* one room */
+.fl-nav { display: flex; align-items: center; justify-content: space-between; margin: -4px 0 8px; color: var(--ink-soft); }
+.fl-nav button { border: none; background: none; padding: 4px 0; font-weight: 600; color: var(--bronze-deep); }
+.fl-nav span button { width: 30px; font-size: 20px; line-height: 1; }
 .fl-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-.fl-head h1 { margin: 0; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.1; }
-.fl-type { display: inline-flex; align-items: center; gap: 7px; font-size: 17px; font-weight: 800; }
-.fl-type i { width: 12px; height: 12px; border-radius: 3px; }
-.fl-name { margin-top: 4px; font-size: 14px; font-weight: 600; }
+.fl-head h1 { margin: 0; font-size: 34px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.fl-type { display: inline-flex; align-items: center; gap: 7px; font-size: 20px; font-weight: 800; }
+.fl-type i { width: 13px; height: 13px; }
+.fl-name { margin-top: 6px; font-size: 14px; font-weight: 600; }
 .fl-where { color: var(--ink-soft); }
 
-.fl-bed { margin-top: 10px; padding: 8px 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--panel-2); font-size: 16px; font-weight: 800; }
-.fl-bed-twin { border-color: #B45309; background: #FEF3E2; color: #92400E; }
-html[data-theme="dark"] .fl-bed-twin { border-color: #F59E0B; background: #3A2410; color: #FCD34D; }
+.fl-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.fl-tile { display: flex; flex-direction: column; justify-content: center; min-width: 0; min-height: 66px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); text-align: left; }
+.fl-tile small { font-size: 12px; color: var(--ink-soft); }
+.fl-tile b { font-size: 17px; font-weight: 800; line-height: 1.25; }
+.fl-tile b.none { font-weight: 500; color: var(--ink-soft); }
+.fl-tile.twin { border-color: #B45309; background: #FEF3E2; }
+.fl-tile.twin b, .fl-tile.twin small { color: #92400E; }
+html[data-theme="dark"] .fl-tile.twin { border-color: #F59E0B; background: #3A2410; }
+html[data-theme="dark"] .fl-tile.twin b, html[data-theme="dark"] .fl-tile.twin small { color: #FCD34D; }
+.fl-tile.ic { border: 2px solid var(--gold-accent); }
+.fl-tile.phy { border: 1px dashed var(--ink-faint); }
+.fl-tile-link:hover { background: var(--bronze-soft); }
 
-.fl-link { margin-top: 10px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; }
-.fl-link.fl-ic { border: 2px solid var(--gold-accent); }
-.fl-link button { padding: 0; border: none; background: none; color: var(--bronze-deep); font-weight: 700; text-decoration: underline; }
-.fl-link small { display: block; font-size: 12px; color: var(--ink-soft); }
-.fl-none { margin-top: 10px; color: var(--ink-soft); }
+/* The photos carry a caption strip at the bottom: keep the top of the picture. */
+.fl-photo { overflow: hidden; aspect-ratio: 2.1; margin-top: 10px; border-radius: 10px; background: var(--paper) top / cover; }
+.fl-photo img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.fl-nophoto { margin-top: 10px; padding: 12px; border-radius: 10px; background: var(--paper); color: var(--ink-soft); text-align: center; }
 
-.fl-photo { display: block; width: 100%; aspect-ratio: 16 / 9; margin-top: 12px; border-radius: 10px; object-fit: cover; background: var(--panel-2); }
-.fl-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; padding: 0; list-style: none; }
-.fl-tags li { padding: 3px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); font-size: 12px; }
-.fl-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.fl-chip { padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); font-weight: 600; }
-.fl-chip:hover { border-color: var(--bronze); }
+.fl-lines { margin: 6px 0 0; }
+.fl-lines div { display: grid; grid-template-columns: 66px 1fr auto; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); }
+.fl-lines div:last-child { border-bottom: none; }
+.fl-lines dt { color: var(--ink-soft); }
+.fl-lines dd { margin: 0; font-weight: 600; }
+.fl-lines .code { font-size: 12px; font-weight: 500; color: var(--ink-soft); text-align: right; }
+
+/* recent rooms */
+.fl-recent { flex-shrink: 0; display: flex; align-items: center; gap: 2px; overflow: hidden; height: 36px; padding: 0 12px; border-top: 1px solid var(--line); background: var(--paper); }
+.fl-recent:empty { display: none; }
+.fl-recent span { margin-right: 4px; font-size: 12px; color: var(--ink-soft); }
+.fl-recent button { flex-shrink: 0; padding: 5px 7px; border: none; border-radius: 6px; background: none; font-weight: 600; }
+.fl-recent button:hover { background: var(--bronze-soft); }
+
+/* small bar: search box and a two-line answer (130px = MINI_HEIGHT in float.js) */
+@media (max-height: 129px) {
+  .fl-body, .fl-recent, #flClear { display: none !important; }
+  .fl-search { height: 100vh; padding: 6px 4px 6px 8px; }
+  .fl-search input { flex: 0 0 74px; padding: 0 8px; }
+  .fl-search input::placeholder { color: transparent; }
+  #flSum { display: flex; flex-direction: column; flex: 1; min-width: 0; padding: 0; color: var(--slab-ink); text-align: left; line-height: 1.35; }
+  #flSum b, #flSum span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  #flSum b { font-size: 13px; }
+  #flSum span { font-size: 12px; color: var(--slab-muted); }
+  #flSize { width: 28px; padding: 11px 4px; }
+}
+
+/* narrow window: the building tabs already say where a room is */
+@media (max-width: 339px) {
+  .fl-row { grid-template-columns: 42px 68px 1fr; }
+  .fl-row-where { display: none; }
+}
+
+/* window pulled wide: photo beside the facts */
+@media (min-width: 600px) {
+  .fl-room { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto 1fr; column-gap: 16px; }
+  .fl-room > * { grid-column: 1; }
+  .fl-photo, .fl-nophoto { grid-column: 2; grid-row: 1 / 4; align-self: start; margin-top: 0; aspect-ratio: 2.1; }
+}

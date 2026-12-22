@@ -73,6 +73,13 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   tested by `tests/roomguide-float.test.js`.
 - Uses Document Picture-in-Picture (Chrome / Edge on a computer). Other browsers get a short message.
   The CheckPoint tab must stay open; closing or reloading it closes the window.
+- Owner's main complaint was the space it takes, so it shrinks to a small bar (– button, or Esc on an empty
+  search) that still answers: number, type, bed, connection. Browser limits (checked in Chrome 159): smallest
+  is 240x62 plus its title bar, no round bubble, resizing only on a click or key press (no auto-shrink when
+  Opera is clicked), and the page cannot move the window.
+- Full window: bed and connection tiles, photo, feature codes sorted into fixed lines (View / Outside / Extra
+  bed / Also). Bed for types outside DBA/KGA/KGAOV is read from the KGB/TWB codes there. The search also takes
+  views, balcony, terrace, etc. Owner said no to: swap-room finder, copy button.
 - float.js adds its own button and is loaded from `shared/app.js`, so the team site build
   (port_to_team_site.py) does not include it. Owner asked for it in CheckPoint only.
 
