@@ -78,8 +78,8 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   recents and lists were rejected as too much. Don't add things back without asking.
 - Main complaint before that was the space it takes: 320x236, and the arrow (or Esc) hides the photo and leaves
   a 240x62 bar. Bed for types outside DBA/KGA/KGAOV is read from the KGB/TWB codes.
-- Hover zooms the photo inside the window; a click opens the whole photo in a separate window that closes by
-  itself. Browser limits (Chrome 159): the float window can only resize on a click or key press, never on hover
+- A click on the photo opens the whole photo in a separate window that closes by itself. Zoom on hover was
+  tried and removed at the owner's request the same day. Browser limits (Chrome 159): the float window can only resize on a click or key press, never on hover
   or when Opera is clicked, cannot be moved by the page, and cannot be a round bubble.
 - Photos: the white strip at the bottom (room number and time) is found and cropped in the browser (keepHeight).
 - float.js adds its own button and is loaded from `shared/app.js`, so the team site build

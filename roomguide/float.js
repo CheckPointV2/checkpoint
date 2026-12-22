@@ -192,20 +192,7 @@
     const photo = view.firstElementChild, img = photo.firstElementChild;
     img.addEventListener("load", () => { photo.style.setProperty("--keep", keepHeight(img)); img.classList.add("ready"); });
     img.src = url(imgPath(building, room.room));
-    photo.addEventListener("pointermove", (e) => zoomTo(photo, img, e));
-    photo.addEventListener("pointerleave", () => { img.style.transform = ""; });
     photo.addEventListener("click", () => openFull(building, room, img));
-  }
-
-  // Hover: a closer look that follows the pointer from edge to edge (a click opens the whole photo).
-  function zoomTo(photo, img, e) {
-    const box = photo.getBoundingClientRect();
-    const x = Math.min(1, Math.max(0, (e.clientX - box.left) / box.width));
-    const y = Math.min(1, Math.max(0, (e.clientY - box.top) / box.height));
-    const scale = 2.2; // about the most these photos take before they look soft
-    img.style.transformOrigin = "0 0";
-    // The visible part of the picture runs from the photo box's own edges, so nothing cropped shows.
-    img.style.transform = `translate(${-x * box.width * (scale - 1) + (scale - 1) * -img.offsetLeft}px, ${-y * box.height * (scale - 1)}px) scale(${scale})`;
   }
 
   // Many photos end in a white strip with the room number and time. Returns how much of the

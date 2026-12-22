@@ -22,7 +22,7 @@ html[data-theme] body.fl { display: flex; flex-direction: column; height: 100vh;
 .fl-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: none; overflow: hidden; background: none; cursor: zoom-in; }
 .fl-photo:focus-visible { outline: 3px solid #4C8DD0; outline-offset: -3px; border-radius: 0; }
 /* A little wider than the window to lose the thin edges on some photos; --keep crops the white strip. */
-.fl-photo img { position: absolute; left: -2%; top: 0; width: 104%; max-width: none; height: calc(100% / var(--keep, 1)); object-fit: cover; object-position: top; opacity: 0; transition: opacity .12s ease, transform .14s ease-out; }
+.fl-photo img { position: absolute; left: -2%; top: 0; width: 104%; max-width: none; height: calc(100% / var(--keep, 1)); object-fit: cover; object-position: top; opacity: 0; transition: opacity .12s ease; }
 .fl-photo img.ready { opacity: 1; }
 
 /* small bar: the same bar without the photo (130px = MINI_HEIGHT in float.js) */
