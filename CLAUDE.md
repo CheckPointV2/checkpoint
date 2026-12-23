@@ -85,7 +85,7 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
 - Photos: the white strip at the bottom (room number and time) is found and cropped in the browser (keepHeight).
 - One pair of files for both sites: `shared/app.js` loads float.js here, and port_to_team_site.py copies float.js and
   float.css to the team site and adds the button there. Keep float.js free of anything only the hub has.
-  Dec 23 2026: owner asked to finalize it for the team. The team push still needs the explicit "go".
+  Live on the team site since Dec 23 2026 (3ea0201) on the owner's go, after the owner tested it on a hotel PC.
 - Timers in float.js belong to the float window (pip.setTimeout): the browser slows timers in the tab behind Opera.
 - Posting Interface numbers show "Not a room". Guest rooms with no bed code (show "Not listed"): 1223, 2801, 2813,
   2825, 2836, 3305, 3601, 3613, 3625, 3637. Guest rooms with no photo: 1046, 1157, 2348.
