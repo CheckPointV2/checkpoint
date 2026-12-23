@@ -1,10 +1,13 @@
-/* Room Guide float window. Loaded only inside that window (see roomguide/float.js), after
-   shared/tokens.css. Its colours are its own: plain white or near-black, so the photo and
-   the bed type are the only things that stand out next to Opera. */
-html { --fl-bg: #FFFFFF; --fl-ink: #15202B; --fl-soft: #55616D; --fl-empty: #F1F3F5; }
-html[data-theme="dark"] { --fl-bg: #15191E; --fl-ink: #F3F5F7; --fl-soft: #AEB7C0; --fl-empty: #20262C; }
+/* Room Guide float window. The only stylesheet inside that window (see float.js), so it does not
+   depend on CheckPoint's or the team site's own styles. Plain white or near-black, so the photo
+   and the bed type are the only things that stand out next to Opera. */
+* { box-sizing: border-box; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+html { --fl-bg: #FFFFFF; --fl-ink: #15202B; --fl-soft: #55616D; --fl-empty: #F1F3F5; color-scheme: light; }
+html[data-theme="dark"] { --fl-bg: #15191E; --fl-ink: #F3F5F7; --fl-soft: #AEB7C0; --fl-empty: #20262C; color-scheme: dark; }
 
-html[data-theme] body.fl { display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--fl-bg); color: var(--fl-ink); font-family: "Hanken Grotesk", var(--font-body); }
+body.fl { margin: 0; display: flex; flex-direction: column; height: 100vh; overflow: hidden; background: var(--fl-bg); color: var(--fl-ink); font-family: "Hanken Grotesk", "Segoe UI", system-ui, sans-serif; }
 
 .fl-bar { flex: 0 0 62px; display: flex; align-items: center; padding: 0 8px 0 12px; }
 .fl-bar input { width: 84px; height: 44px; padding: 0 4px; border: none; border-radius: 6px; outline: none; background: none; font-size: 28px; font-weight: 700; letter-spacing: -0.02em; caret-color: currentColor; }
@@ -19,13 +22,16 @@ html[data-theme] body.fl { display: flex; flex-direction: column; height: 100vh;
 
 .fl-view { position: relative; flex: 1; min-height: 0; overflow: hidden; background: var(--fl-empty); }
 .fl-view p { display: grid; place-items: center; height: 100%; margin: 0; font-size: 14px; font-weight: 500; color: var(--fl-soft); }
-.fl-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: none; overflow: hidden; background: none; cursor: zoom-in; }
+.fl-photo { position: absolute; inset: 0; display: block; width: 100%; height: 100%; padding: 0; border: none; overflow: hidden; background: top / 104% auto no-repeat; cursor: zoom-in; }
 .fl-photo:focus-visible { outline: 3px solid #4C8DD0; outline-offset: -3px; border-radius: 0; }
 /* A little wider than the window to lose the thin edges on some photos; --keep crops the white strip. */
 .fl-photo img { position: absolute; left: -2%; top: 0; width: 104%; max-width: none; height: calc(100% / var(--keep, 1)); object-fit: cover; object-position: top; opacity: 0; transition: opacity .12s ease; }
 .fl-photo img.ready { opacity: 1; }
 
 .fl-note { position: absolute; left: 0; right: 0; bottom: 0; padding: 8px 12px; background: rgba(21, 25, 30, .88); color: #fff; font-size: 13px; font-weight: 500; line-height: 1.35; text-align: left; }
+
+@media (prefers-reduced-motion: reduce) { .fl-photo img { transition: none; } }
+html.cp-motion-off .fl-photo img { transition: none; }
 
 /* small bar: the same bar without the photo (130px = MINI_HEIGHT in float.js) */
 @media (max-height: 129px) {

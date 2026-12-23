@@ -1,13 +1,15 @@
-/* Room Guide — Float window (CheckPoint only, New view only).
+/* Room Guide — Float window (New view only).
    A small always-on-top window beside Opera: type a room number, see the bed type and the
    photo of the view. Nothing else, on purpose (owner's choice, Dec 2026).
    Uses the browser's Document Picture-in-Picture window (Chrome / Edge on a computer). The
    window belongs to this tab: closing or reloading the tab closes it.
-   Loaded after roomguide/app.js and shares its data. It adds its own button, so
-   roomguide/index.html and app.js (which the team site is built from) stay free of it. */
+   Used by CheckPoint (loaded from shared/app.js) and by the team Room Guide (added by
+   tools/roomguide/port_to_team_site.py). It is loaded after app.js, shares its data and adds
+   its own button, so nothing in it may depend on the CheckPoint hub being there. */
 (function () {
   const NORMAL = { width: 320, height: 236 };
   const MINI_HEIGHT = 130; // same number as the media query in float.css
+  const CSS_URL = new URL("float.css", document.currentScript ? document.currentScript.src : "http://localhost/").href;
   const SIZE_KEY = "rbab-float-size-2"; // the size to go back to after the small bar
 
   // Icons: Lucide (ISC licence).
@@ -23,8 +25,11 @@
     const found = n && findRoomAnyBuilding(n);
     return found || null;
   }
+  // Posting Interface numbers (1033-1039, 1133-1139) are not rooms, so they get no bed.
+  function isGuestRoom(r) { return r.type !== "PI"; }
   // Confirmed bed type (DBA / KGA / KGAOV) first; other rooms use their KGB / TWB codes.
   function bedOf(r) {
+    if (!isGuestRoom(r)) return null;
     const known = roomBed(r);
     if (known) return bedLabel(known);
     const king = r.codes.includes("KGB"), twin = r.codes.includes("TWB");
@@ -40,6 +45,7 @@
   let full = null;     // the full photo window, or null
   let fullPinned = false; // opened by a click: stays when the mouse leaves the photo
   let hoverTimer = null;
+  let noteShown = false;  // the pop-ups note is shown once per float window, not on every photo
 
   const el = (sel) => pip.document.querySelector(sel);
   const url = (path) => new URL(path, document.baseURI).href;
@@ -47,7 +53,7 @@
 
   async function open() {
     if (!("documentPictureInPicture" in window)) {
-      window.CPToast && window.CPToast("Float needs Chrome or Edge on a computer");
+      say("Float needs Chrome or Edge on a computer");
       return;
     }
     if (opening) return;
@@ -58,14 +64,21 @@
       pip = await window.documentPictureInPicture.requestWindow({ ...NORMAL, preferInitialWindowPlacement: !stored(SIZE_KEY) });
     } catch (e) {
       console.error(e);
-      window.CPToast && window.CPToast("The browser blocked the float window");
+      say("The browser blocked the Float window");
       return;
     } finally {
       opening = false;
     }
+    noteShown = false;
     build();
     updateButton();
     pip.addEventListener("pagehide", () => { closeFull(); pip = null; current = null; updateButton(); });
+  }
+  // CheckPoint has its own toast; the team site does not, so there the button says it for a moment.
+  function say(text) {
+    if (window.CPToast) { window.CPToast(text); return; }
+    btn.textContent = text;
+    setTimeout(updateButton, 4000);
   }
   function close() { if (pip) pip.close(); }
 
@@ -80,16 +93,17 @@
     const doc = pip.document;
     doc.title = "Room Guide";
     doc.documentElement.lang = "en";
+    doc.head.insertAdjacentHTML("beforeend", '<meta name="color-scheme" content="light dark">');
     const addCSS = (href) => new Promise((done) => {
       const link = doc.createElement("link");
       link.rel = "stylesheet";
-      link.href = url(href);
+      link.href = href;
       link.onload = link.onerror = done;
       doc.head.appendChild(link);
     });
-    // Stay invisible until our own styles are in; the font may arrive later (or never, offline).
+    // Stay invisible until our own style is in; the font may arrive later (or never, offline).
     doc.body.style.opacity = "0";
-    Promise.all(["shared/tokens.css", "roomguide/float.css"].map(addCSS)).then(() => { doc.body.style.opacity = ""; });
+    addCSS(CSS_URL).then(() => { doc.body.style.opacity = ""; });
     addCSS("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600;700&display=swap");
     syncLook();
     doc.body.className = "fl";
@@ -166,6 +180,7 @@
     const found = lookup(text);
     if (found && current && found.room === current.room && String(found.room.room) === text) return;
     current = found;
+    dimFull(!found);
     if (found) { showRoom(found); return; }
     const missing = /\d{4,}/.test(text);
     setBed(missing ? "Not found" : "", "");
@@ -181,29 +196,34 @@
 
   function showRoom({ building, room }) {
     const bed = bedOf(room);
-    setBed(bed || "Not listed", { "King bed": DOUBLE, "Twin beds": SINGLE + SINGLE, "King + twin": DOUBLE + SINGLE }[bed] || "");
+    setBed(bed || (isGuestRoom(room) ? "Not listed" : "Not a room"), { "King bed": DOUBLE, "Twin beds": SINGLE + SINGLE, "King + twin": DOUBLE + SINGLE }[bed] || "");
     el("#flInput").value = room.room;
     readyToType();
     addRecent(building, room.room);
     if (activeRoom == null) renderRecent(); // keep the list on the main page in step
 
     const view = el("#flView");
-    if (!room.hasPhoto) { closeFull(); view.innerHTML = "<p>No photo of this view yet</p>"; return; }
+    if (!room.hasPhoto) { closeFull(); view.innerHTML = `<p>${isGuestRoom(room) ? "No photo of this view yet" : "This number is a posting account"}</p>`; return; }
     view.innerHTML = `<button type="button" class="fl-photo" aria-label="Open the full photo of room ${room.room}"><img alt="View from room ${room.room}"></button>`;
     const photo = view.firstElementChild, img = photo.firstElementChild;
+    // The small copy of the photo is on screen almost at once; the sharp one replaces it when it arrives.
+    photo.style.backgroundImage = `url("${url(thumbPath(building, room.room))}")`;
+    if (full && !full.closed) fillFull(room, url(thumbPath(building, room.room)), 1);
     img.addEventListener("load", () => {
       photo.style.setProperty("--keep", keepHeight(img));
       img.classList.add("ready");
-      if (full && !full.closed && current && current.room === room) fillFull(room, img); // next room typed while the full photo is open
+      if (full && !full.closed && current && current.room === room) fillFull(room, img.src, keepHeight(img)); // next room typed while the full photo is open
     });
+    img.addEventListener("error", () => { if (current && current.room === room) { closeFull(); view.innerHTML = "<p>The photo did not load. Check the connection.</p>"; } });
     img.src = url(imgPath(building, room.room));
     // Mouse on the photo opens it in full, mouse away closes it. The short wait ignores a mouse just passing by.
+    // Timers belong to the float window: the browser slows them down in this tab when Opera covers it.
     photo.addEventListener("pointerenter", () => {
-      clearTimeout(hoverTimer);
-      hoverTimer = setTimeout(() => { if (!full || full.closed) openFull(room, img, false); }, 200);
+      pip.clearTimeout(hoverTimer);
+      hoverTimer = pip.setTimeout(() => { if (!full || full.closed) openFull(room, img, false); }, 200);
     });
-    photo.addEventListener("pointerleave", () => { clearTimeout(hoverTimer); if (!fullPinned) closeFull(); });
-    photo.addEventListener("click", () => { clearTimeout(hoverTimer); openFull(room, img, true); });
+    photo.addEventListener("pointerleave", () => { pip.clearTimeout(hoverTimer); if (!fullPinned) closeFull(); });
+    photo.addEventListener("click", () => { pip.clearTimeout(hoverTimer); openFull(room, img, true); });
   }
 
   // Many photos end in a white strip with the room number and time. Returns how much of the
@@ -229,10 +249,11 @@
   /* ---------- full photo ----------
      A separate window, because the float window itself cannot grow on hover, and growing it near
      a screen edge would move it for good. Browsers open a window without a click only if pop-ups are
-     allowed for the site (or right after typing), and only from the CheckPoint tab, so that is tried second. */
+     allowed for the site (or right after typing), and only from the Room Guide tab, so that is tried second. */
   function openFull(room, img, pinned) {
     if (!pip || !img.naturalWidth) return;
     closeFull();
+    const screen = pip.screen; // the monitor the float window is on
     const ratio = img.naturalWidth / (img.naturalHeight * keepHeight(img));
     const w = Math.round(Math.min(img.naturalWidth, screen.availWidth * 0.8, screen.availHeight * 0.8 * ratio));
     const h = Math.round(w / ratio);
@@ -241,16 +262,18 @@
     const args = ["", "_blank", `popup,width=${w},height=${h},left=${left},top=${top}`];
     const win = pip.open(...args) || window.open(...args);
     if (!win) { showBlocked(); return; }
+    noteShown = true;
     const note = el(".fl-note");
     if (note) note.remove();
     full = win;
     fullPinned = pinned;
     win.document.body.style.cssText = "margin:0;height:100vh;overflow:hidden;background:#15191E;cursor:zoom-out";
     win.document.body.innerHTML = '<img style="display:block;width:100%;object-fit:cover;object-position:top">';
-    fillFull(room, img);
+    fillFull(room, img.src, keepHeight(img));
     let typed = "";
     win.addEventListener("click", back);
     win.addEventListener("keydown", (e) => {
+      if (!pip) return;
       // The next room number can be typed straight away: it goes to the float window, not to Opera.
       if (/^\d$/.test(e.key) && !e.ctrlKey && !e.metaKey && !e.altKey) {
         typed = typed.length >= 4 ? e.key : typed + e.key;
@@ -261,12 +284,16 @@
     win.addEventListener("blur", () => { if (full === win) closeFull(); });
     win.focus();
   }
-  function fillFull(room, img) {
+  function fillFull(room, src, keep) {
     const big = full.document.querySelector("img");
     full.document.title = `Room ${room.room}`;
     big.alt = `View from room ${room.room}`;
-    big.style.height = `${100 / keepHeight(img)}%`;
-    big.src = img.src;
+    big.style.height = `${100 / keep}%`;
+    big.src = src;
+  }
+  // While the next number is being typed, the photo on screen is still the last room's: fade it.
+  function dimFull(on) {
+    if (full && !full.closed) full.document.querySelector("img").style.opacity = on ? "0.15" : "1";
   }
   function back() { closeFull(); if (pip) { pip.focus(); readyToType(); } }
   function closeFull() {
@@ -277,7 +304,9 @@
   }
   function showBlocked() {
     const photo = el(".fl-photo");
-    if (photo && !el(".fl-note")) photo.insertAdjacentHTML("beforeend", '<span class="fl-note">Click to open. To open on hover, allow pop-ups for Check Point.</span>');
+    if (!photo || noteShown) return;
+    noteShown = true;
+    photo.insertAdjacentHTML("beforeend", '<span class="fl-note">Click to open. To open on hover, allow pop-ups for this site.</span>');
   }
 
   /* ---------- button in the Room Guide header ---------- */
@@ -301,8 +330,8 @@
       if (!isNew()) close();
       updateButton();
     }));
-    if (window.CPOnThemeChange) window.CPOnThemeChange(syncLook);
-    if (window.CPPrefs) window.CPPrefs.onChange(syncLook);
+    new MutationObserver(syncLook).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "class"] });
+    window.addEventListener("pagehide", closeFull);
     updateButton();
   };
 })();

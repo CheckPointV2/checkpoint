@@ -80,11 +80,17 @@ Templates, Reminders, Notes). Static site, no build step: `index.html` + `shared
   a 240x62 bar. Bed for types outside DBA/KGA/KGAOV is read from the KGB/TWB codes.
 - Mouse on the photo opens the whole photo in a separate window; mouse away closes it (owner's request). A click
   keeps it open until the next click. Hover needs pop-ups allowed for the site, except in the few seconds after
-  typing; without it a short note says so and a click still works. A zoom inside the window was rejected. Browser limits (Chrome 159): the float window can only resize on a click or key press, never on hover
-  or when Opera is clicked, cannot be moved by the page, and cannot be a round bubble.
+  typing; without it a short note says so and a click still works. A zoom inside the window was rejected.
+- Browser limits (Chrome 159): the float window can only resize on a click or key press, never on hover or when Opera is clicked, cannot be moved by the page, and cannot be a round bubble.
 - Photos: the white strip at the bottom (room number and time) is found and cropped in the browser (keepHeight).
-- float.js adds its own button and is loaded from `shared/app.js`, so the team site build
-  (port_to_team_site.py) does not include it. Owner asked for it in CheckPoint only.
+- One pair of files for both sites: `shared/app.js` loads float.js here, and port_to_team_site.py copies float.js and
+  float.css to the team site and adds the button there. Keep float.js free of anything only the hub has.
+  Dec 23 2026: owner asked to finalize it for the team. The team push still needs the explicit "go".
+- Timers in float.js belong to the float window (pip.setTimeout): the browser slows timers in the tab behind Opera.
+- Posting Interface numbers show "Not a room". Guest rooms with no bed code (show "Not listed"): 1223, 2801, 2813,
+  2825, 2836, 3305, 3601, 3613, 3625, 3637. Guest rooms with no photo: 1046, 1157, 2348.
+- Testing: Playwright always reports tabs as visible and allows pop-ups; drop `--disable-popup-blocking` and use a raw
+  CDP connection to check hover with the guide tab hidden.
 
 ## PDF Converter (added Dec 19 2026, route `#/convert`)
 - `convert/layout.js` (pure logic: lines -> phrases -> columns -> rows, number handling, a small

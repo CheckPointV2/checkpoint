@@ -5,7 +5,7 @@ usage (from anywhere):
     git clone https://github.com/rbabroomguide/rbabroomguide.github.io team-site
     python3 tools/roomguide/port_to_team_site.py <path to this checkpoint repo> team-site
 
-It copies data.js, style.css and shared/tokens.css, and builds app.js / index.html:
+It copies data.js, style.css, float.js, float.css and shared/tokens.css, and builds app.js / index.html:
 photo paths at the site root and the team site's own login gate kept exactly as it is.
 No 3D (Matterport) tour button: the owner had it removed from the team tool too (Dec 2026).
 Only push the result to the team site after the owner's explicit go.
@@ -16,6 +16,8 @@ cp, team = sys.argv[1], sys.argv[2]
 # ---------- data + styles copied as they are ----------
 shutil.copy(f"{cp}/roomguide/data.js", f"{team}/data.js")
 shutil.copy(f"{cp}/roomguide/style.css", f"{team}/style.css")
+for f in ("float.js", "float.css"):   # the Float window, the same files as in CheckPoint
+    shutil.copy(f"{cp}/roomguide/{f}", f"{team}/{f}")
 shutil.copy(f"{cp}/shared/tokens.css", f"{team}/tokens.css")   # colours, fonts, dark mode
 
 # ---------- app.js ----------
@@ -37,6 +39,11 @@ auth_block = team_app[team_app.index("/* ================= Auth gate ===========
 app = rep(app, "/* ================= First-visit tour =================", auth_block + "/* ================= First-visit tour =================")
 app += '''
 // Standalone site (rbabroomguide.github.io): no CheckPoint hub around it.
+const mountRoomGuide = window.CPMountRoomGuide;
+window.CPMountRoomGuide = function () {
+  mountRoomGuide();
+  if (window.CPMountRoomFloat) window.CPMountRoomFloat(); // the Float button (float.js)
+};
 document.addEventListener("DOMContentLoaded", () => {
   if (isAuthed()) {
     $("#authGate").classList.add("hidden");
@@ -76,5 +83,6 @@ html = rep(html, '''<link rel="stylesheet" href="style.css">''', '''<link rel="p
 </script>''')
 html = rep(html, "<body>\n", '<body>\n<div id="view-roomguide">\n')
 html = rep(html, "<script src=\"data.js\"></script>", "</div>\n<script src=\"data.js\"></script>")
+html = rep(html, '<script src="app.js"></script>', '<script src="app.js"></script>\n<script src="float.js"></script>')
 open(f"{team}/index.html", "w").write(html)
 print("built")
